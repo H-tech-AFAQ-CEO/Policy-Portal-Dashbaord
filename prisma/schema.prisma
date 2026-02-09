@@ -1,0 +1,63 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Policy {
+  id            String   @id @default(cuid())
+  title         String
+  country       String
+  countryCode   String
+  sector        String
+  subIndustry   String
+  category      String
+  status        String
+  riskLevel     String
+  effectiveDate String
+  lastUpdated   String
+  summary       String
+  fullText      String
+  stakeholders  String // JSON array
+  implications  String // JSON array
+  tags          String // JSON array
+}
+
+model CaseStudy {
+  id             String   @id @default(cuid())
+  title          String
+  company        String
+  country        String
+  sector         String
+  outcome        String
+  summary        String
+  keyLessons     String // JSON array
+  relatedPolicies String // JSON array
+  publishedDate  String
+}
+
+model CountryMetrics {
+  id              String @id @default(cuid())
+  country         String
+  countryCode     String
+  opennessScore   Int
+  regulatoryBurden Int
+  policyStability Int
+  totalPolicies   Int
+  highRiskPolicies Int
+}
+
+model AIInsight {
+  id             String   @id @default(cuid())
+  type           String
+  title          String
+  description    String
+  confidence     Int
+  relatedPolicies String // JSON array
+  generatedAt    String
+}
